@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0f2c" />
+  <title>Webinar Digivers</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="assets/logo-digivers.png" type="image/png">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="grid-overlay"></span>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-logos">
+          <img src="assets/logo-unuja.png" alt="Logo unuja" class="brand-logo" />
+          <img src="assets/logo-hima.png" alt="Logo himati" class="brand-logo" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">DIGIVERS WEBINAR</span>
+          <span class="brand-sub">HIMA-TI • FAKULTAS TEKNIK • UNUJA</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#info">Info</a>
+        <a href="#pemateri">Pemateri</a>
+        <a href="#rundown">Rundown</a>
+        <a href="#tata-tertib">Tata Tertib</a>
+        <a href="#daftar" class="btn btn-sm">Daftar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <div class="event-brand">
+            <img src="assets/logo-digivers.png" alt="Logo DIGIVERS" class="event-logo" />
+            <span class="badge">DIGITAL UNIVERSE</span>
+          </div>
+
+          <h1>NEXT GEN <span class="grad-text">STUDENT CREATOR</span></h1>
+          <p class="subtitle">
+            Cara Cerdas Anak Muda Belajar, Bikin Konten Tanpa Jago Desain, dan Mulai Bisnis Pakai AI
+          </p>
+          <p class="tagline">"SMART LEARNING, FAST EARNING"</p>
+
+          <div class="meta-box">
+            <div><strong>Tanggal:</strong> Segera</div>
+            <div><strong>Waktu:</strong> 08.00 – Selesai WIB</div>
+            <div><strong>Media:</strong> Zoom Workplace</div>
+          </div>
+
+          <div class="cta-group">
+            <a href="#daftar" class="btn btn-primary">Daftar Sekarang</a>
+            <a href="#info" class="btn btn-outline">Pantau Informasi</a>
+          </div>
+        </div>
+
+        <div class="hero-stage" data-reveal style="--d:90ms">
+          <div class="orbit" aria-hidden="true">
+            <div class="orbit-scene">
+              <span class="ring ring-a"></span>
+              <span class="ring ring-b"></span>
+              <span class="ring ring-c"></span>
+              <div class="cube">
+                <span class="face f-front">AI</span>
+                <span class="face f-back">&lt;/&gt;</span>
+                <span class="face f-right">Rp</span>
+                <span class="face f-left">&#9733;</span>
+                <span class="face f-top">&#9654;</span>
+                <span class="face f-bottom">#</span>
+              </div>
+              <span class="chip chip-1">Belajar dengan AI</span>
+              <span class="chip chip-2">Konten tanpa desain</span>
+              <span class="chip chip-3">Mulai bisnis</span>
+            </div>
+          </div>
+          <aside class="highlight-card">
+            <h3>Kenapa Wajib Ikut?</h3>
+            <ul class="check-list">
+              <li>Belajar lebih cepat dan terarah dengan bantuan AI</li>
+              <li>Bikin konten digital kreatif tanpa harus jago desain</li>
+              <li>Eksplorasi peluang bisnis &amp; produktivitas anak muda</li>
+              <li>Ice breaking interaktif &amp; sesi tanya jawab langsung</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Smart learning, fast earning</span><span>Belajar dengan AI</span><span>Konten tanpa jago desain</span><span>Mulai bisnis anak muda</span><span>Smart learning, fast earning</span><span>Belajar dengan AI</span><span>Konten tanpa jago desain</span><span>Mulai bisnis anak muda</span>
+        <span>Smart learning, fast earning</span><span>Belajar dengan AI</span><span>Konten tanpa jago desain</span><span>Mulai bisnis anak muda</span><span>Smart learning, fast earning</span><span>Belajar dengan AI</span><span>Konten tanpa jago desain</span><span>Mulai bisnis anak muda</span>
+      </div>
+    </div>
+
+    <!-- Papan Informasi -->
+    <section id="info" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>Papan Pantauan Informasi</h2>
+          <p>Update terbaru seputar jadwal, pendaftaran, dan akses peserta.</p>
+        </div>
+        <div id="info-list" class="info-grid">
+          <article class="card" data-reveal>
+            <span class="pill">STATUS</span>
+            <h3>Pendaftaran Peserta Dibuka</h3>
+            <p>Lengkapi data pendaftaran dan unggah bukti screenshot follow Instagram HIMATI, lalu bergabung ke Grup Telegram Resmi.</p>
+          </article>
+          <article class="card" data-reveal style="--d:80ms">
+            <span class="pill pill-coral">JADWAL &amp; ZOOM</span>
+            <h3>Tanggal &amp; Link Zoom Menyusul</h3>
+            <p>Jadwal pasti dan tautan Zoom Meeting akan diumumkan melalui Grup Telegram Resmi Peserta DIGIVERS dan pembaruan info ini.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profil Pemateri & Sambutan -->
+    <section id="pemateri" class="section section-alt">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>Pemateri &amp; Sambutan</h2>
+          <p>Belajar langsung dan mendapatkan arahan dari pembicara serta pimpinan kegiatan.</p>
+        </div>
+
+        <div class="speaker-card" data-reveal>
+          <img src="/assets/pemateri.jpg" alt="Foto Pemateri" class="speaker-photo" />
+          <div class="speaker-info">
+            <span class="pill">PEMATERI UTAMA</span>
+            <h3>Nama Lengkap Pemateri</h3>
+            <p class="speaker-role">Jabatan / Profesi • Keahlian AI, Digital Content, &amp; Bisnis</p>
+            <p>
+              Latar belakang pendidikan, pengalaman praktis, dan karya relevan di bidang kecerdasan buatan serta kreator digital akan ditampilkan di sini.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading" data-reveal>Susunan Sambutan</h3>
+        <div class="grid-3">
+          <article class="card sambutan-card" data-reveal>
+            <img src="/assets/sambutan-kaprodi.jpg" alt="Foto Matlubul Khairi, M.Kom." class="sambutan-photo" />
+            <div>
+              <strong>Matlubul Khairi, M.Kom.</strong>
+              <p>Ketua Program Studi Teknologi Informasi</p>
+            </div>
+          </article>
+
+          <article class="card sambutan-card" data-reveal style="--d:70ms">
+            <img src="assets/foto-kavin.jpeg" alt="Foto Robby Kavin Nashiri" class="sambutan-photo" />
+            <div>
+              <strong>Robby Kavin Nashiri</strong>
+              <p>Ketua Umum HIMA-TI</p>
+            </div>
+          </article>
+
+          <article class="card sambutan-card" data-reveal style="--d:140ms">
+            <img src="/assets/sambutan-ketupel.jpg" alt="Foto Salman Alfarisi" class="sambutan-photo" />
+            <div>
+              <strong>Salman Alfarisi</strong>
+              <p>Ketua Panitia / Ketua Pelaksana DIGIVERS</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alur Pendaftaran -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>Alur Pendaftaran</h2>
+          <p>Ikuti langkah berikut agar terdaftar resmi sebagai peserta webinar.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card" data-reveal>
+            <span class="step-num">01</span>
+            <h3>Follow IG &amp; Isi Form</h3>
+            <p>Pastikan sudah mengikuti akun Instagram HIMATI, siapkan screenshot buktinya, lalu isi formulir pendaftaran.</p>
+          </div>
+          <div class="card" data-reveal style="--d:70ms">
+            <span class="step-num">02</span>
+            <h3>Masuk Grup Telegram</h3>
+            <p>Setelah pendaftaran berhasil, klik tautan Grup Telegram Resmi Peserta DIGIVERS pada pesan konfirmasi.</p>
+          </div>
+          <div class="card" data-reveal style="--d:140ms">
+            <span class="step-num">03</span>
+            <h3>Ikuti Acara &amp; Presensi</h3>
+            <p>Bergabung ke Zoom 10 menit sebelum acara dimulai dan isi presensi akhir di kanal presensi saat sesi dibuka.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rundown -->
+    <section id="rundown" class="section section-alt">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>Rundown Acara</h2>
+          <p>Estimasi susunan kegiatan webinar (WIB).</p>
+        </div>
+        <div class="table-wrap" data-reveal>
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Agenda</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>08.00–08.10</td><td>Persiapan dan pembacaan tata tertib</td></tr>
+              <tr><td>08.10–08.20</td><td>Menyanyikan Indonesia Raya dan Mars Universitas Nurul Jadid</td></tr>
+              <tr><td>08.20–08.25</td><td>Pembukaan acara</td></tr>
+              <tr><td>08.25–08.30</td><td>Ice breaking</td></tr>
+              <tr><td>08.30–08.40</td><td>Sambutan</td></tr>
+              <tr><td>08.40–08.45</td><td>Pembacaan portofolio pemateri</td></tr>
+              <tr><td>08.45–09.30</td><td>Penyampaian materi</td></tr>
+              <tr><td>09.30–09.40</td><td>Sesi tanya jawab</td></tr>
+              <tr><td>09.40–09.45</td><td>Penyerahan cendera mata</td></tr>
+              <tr><td>09.45–09.50</td><td>Dokumentasi bersama</td></tr>
+              <tr><td>09.50–10.00</td><td>Presensi peserta</td></tr>
+              <tr><td>10.00–selesai</td><td>Penutupan</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tata Tertib -->
+    <section id="tata-tertib" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>Tata Tertib Peserta</h2>
+          <p>Pilih kategori aturan untuk melihat ketentuan lengkap.</p>
+        </div>
+
+        <div class="tabs" role="tablist" data-reveal>
+          <button class="tab-btn active" data-tab="peserta">Ketentuan Peserta</button>
+          <button class="tab-btn" data-tab="tanya-jawab">Tanya Jawab</button>
+          <button class="tab-btn" data-tab="presensi">Presensi</button>
+          <button class="tab-btn" data-tab="dokumentasi">Dokumentasi</button>
+          <button class="tab-btn" data-tab="teknis">Teknis Zoom</button>
+        </div>
+
+        <div id="tab-peserta" class="tab-panel active card">
+          <ul class="rule-list">
+            <li>Wajib bergabung menggunakan nama lengkap sesuai data pendaftaran.</li>
+            <li>Diharapkan bergabung 10 menit sebelum acara dimulai.</li>
+            <li>Wajib mengikuti kegiatan dengan tertib hingga selesai.</li>
+            <li>Mikrofon wajib dalam keadaan mute selama pemaparan materi berlangsung.</li>
+            <li>Kamera diharapkan aktif apabila kondisi jaringan dan perangkat memungkinkan.</li>
+            <li>Wajib menggunakan bahasa yang sopan dan menjaga etika selama webinar.</li>
+            <li>Dilarang mengirim pesan berunsur SARA, ujaran kebencian, pornografi, promosi tidak relevan, atau spam di chat Zoom.</li>
+            <li>Tidak diperkenankan membagikan tautan Zoom kepada pihak lain tanpa izin panitia.</li>
+            <li>Wajib mengikuti arahan moderator dan panitia.</li>
+          </ul>
+        </div>
+
+        <div id="tab-tanya-jawab" class="tab-panel card">
+          <ul class="rule-list">
+            <li>Gunakan fitur Raise Hand atau tulis pertanyaan melalui kolom chat Zoom.</li>
+            <li>Wajib menyebutkan nama lengkap dan asal instansi sebelum bertanya.</li>
+            <li>Pertanyaan harus relevan dengan materi yang disampaikan.</li>
+            <li>Sampaikan pertanyaan secara singkat dan jelas serta hargai pemateri dan peserta lain.</li>
+            <li>Moderator berhak mengatur urutan pertanyaan dan membatasi jumlah penanya sesuai waktu.</li>
+          </ul>
+        </div>
+
+        <div id="tab-presensi" class="tab-panel card">
+          <ul class="rule-list">
+            <li>Wajib mengisi formulir presensi akhir pada kanal presensi sesuai batas waktu panitia.</li>
+            <li>Isi nama lengkap sesuai data pendaftaran, unggah bukti screenshot keikutsertaan, dan isi kesan serta pesan.</li>
+            <li>Peserta bertanggung jawab atas kebenaran data yang diberikan.</li>
+          </ul>
+        </div>
+
+        <div id="tab-dokumentasi" class="tab-panel card">
+          <ul class="rule-list">
+            <li>Diharapkan bersedia mengikuti dokumentasi bersama pada akhir acara dan mengaktifkan kamera bila memungkinkan.</li>
+            <li>Dokumentasi dapat digunakan panitia untuk laporan pertanggungjawaban dan publikasi dengan memperhatikan privasi peserta.</li>
+          </ul>
+        </div>
+
+        <div id="tab-teknis" class="tab-panel card">
+          <ul class="rule-list">
+            <li>Pastikan koneksi internet stabil, baterai mencukupi atau terhubung ke daya, serta aplikasi Zoom sudah diperbarui.</li>
+            <li>Gunakan headset atau earphone untuk menghindari suara bergema.</li>
+            <li>Jika ada kendala teknis, segera hubungi panitia melalui kanal kontak yang tersedia.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulir Pendaftaran -->
+    <section id="daftar" class="section section-alt">
+      <div class="container form-layout">
+        <div class="form-intro" data-reveal>
+          <span class="pill">PENDAFTARAN RESMI</span>
+          <h2>Formulir Pendaftaran</h2>
+          <p>Isi data ini dan unggah bukti screenshot follow Instagram HIMATI.</p>
+          <ul class="check-list form-notes">
+            <li>Gunakan nama lengkap sesuai data yang akan dipakai saat masuk Zoom.</li>
+            <li>Pastikan nomor WhatsApp aktif untuk komunikasi panitia bila diperlukan.</li>
+            <li>Setelah berhasil mengirim, segera bergabung ke Grup Telegram Resmi Peserta.</li>
+          </ul>
+        </div>
+
+        <form id="form-pendaftaran" class="card form-card" enctype="multipart/form-data" data-reveal>
+          <div class="form-group">
+            <label for="nama_lengkap">Nama Lengkap</label>
+            <input type="text" id="nama_lengkap" name="nama_lengkap" required placeholder="Masukkan nama lengkap" autocomplete="name" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="profesi">Profesi</label>
+              <select id="profesi" name="profesi" required>
+                <option value="">-- Pilih Profesi --</option>
+                <option value="Pelajar">Pelajar</option>
+                <option value="Mahasiswa">Mahasiswa</option>
+                <option value="Dosen/Guru">Dosen/Guru</option>
+                <option value="Karyawan">Karyawan</option>
+                <option value="Wirausaha">Wirausaha</option>
+                <option value="Umum/Lainnya">Umum/Lainnya</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="no_wa">Nomor Telepon / WhatsApp</label>
+              <input type="tel" id="no_wa" name="no_wa" required placeholder="Contoh: 081234567890" autocomplete="tel" inputmode="tel" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="asal_instansi">Asal Instansi</label>
+            <input type="text" id="asal_instansi" name="asal_instansi" required placeholder='Isi nama instansi atau "umum"' />
+          </div>
+
+          <div class="form-group">
+            <label for="bukti_follow">Bukti Screenshot Follow Instagram HIMATI</label>
+            <input type="file" id="bukti_follow" name="bukti_follow" accept="image/*" required />
+            <small class="hint">
+              Belum follow?
+              <a class="ig-link" href="https://www.instagram.com/himati_unuja?utm_source=ig_web_button_share_sheet&amp;avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">
+                <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+                Buka Instagram HIMATI
+              </a>
+              terlebih dahulu sebelum mengunggah screenshot.
+            </small>
+          </div>
+
+          <button type="submit" id="btn-submit" class="btn btn-primary btn-full">Kirim Pendaftaran</button>
+
+          <div id="form-status" class="status-box" role="status" aria-live="polite" hidden></div>
+
+          <div id="telegram-box" class="telegram-box" hidden>
+            <p>
+              Terima kasih telah mendaftar Webinar DIGIVERS! Pendaftaran Anda berhasil.<br />
+              Langkah selanjutnya, silakan bergabung ke Grup Telegram Resmi Peserta DIGIVERS untuk mendapatkan informasi mengenai jadwal, link Zoom Meeting, dan pengumuman lainnya.
+            </p>
+            <a id="telegram-link" href="https://t.me/GANTI_LINK_TELEGRAM" target="_blank" rel="noopener noreferrer" class="btn btn-telegram">
+              Gabung Grup Telegram Resmi Peserta
+            </a>
+            <p class="closing-note">Sampai bertemu di DIGIVERS!</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-logos">
+          <img src="assets/logo-unuja.png" alt="Logo Universitas Nurul Jadid" class="brand-logo" />
+          <img src="assets/logo-hima.png" alt="Logo HIMATI UNUJA" class="brand-logo" />
+        </div>
+        <div>
+          <strong>HIMPUNAN MAHASISWA TEKNOLOGI INFORMASI</strong><br />
+          <p>UNIVERSITAS NURUL JADID</p>
+          <p>FAKULTAS TEKNIK</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a class="ig-link" href="https://www.instagram.com/himati_unuja?utm_source=ig_web_button_share_sheet&amp;avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">
+          <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          Instagram HIMATI
+        </a>
+        <a href="#daftar">Pendaftaran</a>
+        <a href="#info">Informasi</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="fx.js"></script>
+</body>
+</html>
