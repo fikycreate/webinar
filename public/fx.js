@@ -1,4 +1,4 @@
-/* Efek visual tambahan (murni dekoratif). Tidak mengubah logika di app.js. */
+
 (() => {
   const root = document.documentElement;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -9,17 +9,24 @@
   const bar = document.querySelector(".scroll-progress span");
   const scene = document.querySelector(".orbit-scene");
 
-  // ===== Scroll: progress bar + parallax latar =====
+  
   let scrollY = window.scrollY;
   let scrollTick = false;
+  let lastBarRatio = -1;
   function onScrollFx() {
     if (scrollTick) return;
     scrollTick = true;
     requestAnimationFrame(() => {
       scrollY = window.scrollY;
       const max = root.scrollHeight - window.innerHeight;
-      if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
-      if (ambient && !reduce) ambient.style.setProperty("--sy", scrollY.toFixed(0));
+      const ratio = max > 0 ? Math.min(scrollY / max, 1) : 0;
+      if (bar && Math.abs(ratio - lastBarRatio) > 0.001) {
+        bar.style.transform = `scaleX(${ratio})`;
+        lastBarRatio = ratio;
+      }
+      if (ambient && !reduce && finePointer) {
+        ambient.style.setProperty("--sy", scrollY.toFixed(0));
+      }
       scrollTick = false;
     });
   }
@@ -27,7 +34,7 @@
   window.addEventListener("resize", onScrollFx, { passive: true });
   onScrollFx();
 
-  // ===== Konfeti =====
+  
   const confettiColors = ["#22d3ee", "#8b5cf6", "#ff6b8b", "#fbbf24", "#34d399", "#ffffff"];
   function burst(x, y, count = 28) {
     if (reduce) return;
@@ -53,7 +60,7 @@
     }
   }
 
-  // Klik pada kubus 3D: loncat + konfeti
+  
   const orbit = document.querySelector(".orbit");
   if (orbit && scene) {
     orbit.addEventListener("click", (e) => {
@@ -64,7 +71,7 @@
     });
   }
 
-  // Konfeti saat pendaftaran berhasil (mengamati kotak Telegram yang muncul)
+ 
   const telegramBox = document.getElementById("telegram-box");
   if (telegramBox) {
     new MutationObserver(() => {
@@ -75,7 +82,7 @@
     }).observe(telegramBox, { attributes: true, attributeFilter: ["hidden"] });
   }
 
-  // ===== Ripple pada tombol & tab =====
+  
   if (!reduce) {
     document.addEventListener("pointerdown", (e) => {
       const btn = e.target.closest?.(".btn, .tab-btn");
@@ -92,8 +99,8 @@
 
   if (reduce) return;
 
-  // ===== Hero: scene 3D mengikuti kursor + scroll =====
-  if (hero) {
+  
+  if (hero && finePointer) {
     const target = { x: 0, y: 0 };
     const cur = { x: 0, y: 0 };
     let heroVisible = true;
@@ -126,7 +133,7 @@
     })();
   }
 
-  // ===== Tilt 3D pada kartu (hanya perangkat dengan mouse) =====
+  
   if (finePointer) {
     const tiltSel = ".card:not(.tab-panel):not(.form-card), .highlight-card, .speaker-card";
     let active = null;
@@ -150,7 +157,7 @@
     }, { passive: true });
     document.documentElement.addEventListener("mouseleave", () => { if (active) { clear(active); active = null; } });
 
-    // Tombol magnetik
+    
     const magSel = ".cta-group .btn, .btn-sm, .btn-full";
     document.addEventListener("pointermove", (e) => {
       const b = e.target.closest?.(magSel);
@@ -166,7 +173,7 @@
     });
   }
 
-  // ===== Bintang 3D (kedalaman + parallax kursor & scroll) =====
+  
   if (ambient) {
     const canvas = document.createElement("canvas");
     canvas.className = "stars";
@@ -176,15 +183,17 @@
     if (!ctx) return;
 
     const colors = ["34,211,238", "139,92,246", "255,107,139", "255,255,255"];
-    const count = window.innerWidth < 700 ? 40 : 90;
+    const isMobile = window.innerWidth < 700;
+    const count = isMobile ? 28 : 90;
     const pts = Array.from({ length: count }, () => ({
       x: Math.random(), y: Math.random(), z: 0.15 + Math.random() * 0.85,
       c: colors[(Math.random() * colors.length) | 0], ph: Math.random() * 6.28,
     }));
 
-    let w = 0, h = 0, dpr = 1, mx = 0, my = 0, tmx = 0, tmy = 0, visible = true;
+    let w = 0, h = 0, dpr = 1, mx = 0, my = 0, tmx = 0, tmy = 0, visible = true, touching = false;
     function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const maxDpr = isMobile ? 1 : 1.5;
+      dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       w = canvas.width = Math.floor(window.innerWidth * dpr);
       h = canvas.height = Math.floor(window.innerHeight * dpr);
     }
@@ -192,15 +201,19 @@
     let rt;
     window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(size, 150); }, { passive: true });
     window.addEventListener("pointermove", (e) => {
+      if (!finePointer) return;
       tmx = e.clientX / window.innerWidth - 0.5;
       tmy = e.clientY / window.innerHeight - 0.5;
     }, { passive: true });
+    window.addEventListener("touchstart", () => { touching = true; }, { passive: true });
+    window.addEventListener("touchend", () => { touching = false; }, { passive: true });
+    window.addEventListener("touchcancel", () => { touching = false; }, { passive: true });
     document.addEventListener("visibilitychange", () => { visible = !document.hidden; });
 
     const wrap = (v) => ((v % 1) + 1) % 1;
     (function draw(t) {
       requestAnimationFrame(draw);
-      if (!visible) return;
+      if (!visible || (isMobile && touching)) return;
       mx += (tmx - mx) * 0.05;
       my += (tmy - my) * 0.05;
       ctx.clearRect(0, 0, w, h);
@@ -214,7 +227,7 @@
         ctx.fillStyle = `rgba(${p.c},${a.toFixed(3)})`;
         ctx.arc(px, py, r, 0, 6.2832);
         ctx.fill();
-        if (p.z > 0.8) {
+        if (!isMobile && p.z > 0.8) {
           ctx.beginPath();
           ctx.fillStyle = `rgba(${p.c},${(a * 0.18).toFixed(3)})`;
           ctx.arc(px, py, r * 3.4, 0, 6.2832);

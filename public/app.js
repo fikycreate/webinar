@@ -21,7 +21,7 @@ function observeReveal(root = document) {
   });
 }
 
-// ===== Navbar: bayangan saat scroll + highlight menu aktif =====
+
 const navbar = document.querySelector(".navbar");
 let ticking = false;
 function onScroll() {
@@ -36,32 +36,46 @@ window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
 const navLinks = document.querySelectorAll('.nav-links a[href^="#"]:not(.btn)');
+const navScroller = document.querySelector(".nav-links");
+let navScrollRaf = 0;
+
+function centerNavLink(link) {
+  if (!navScroller || !link || window.innerWidth > 860) return;
+  cancelAnimationFrame(navScrollRaf);
+  navScrollRaf = requestAnimationFrame(() => {
+    const targetLeft =
+      link.offsetLeft - (navScroller.clientWidth - link.clientWidth) / 2;
+    const maxLeft = Math.max(0, navScroller.scrollWidth - navScroller.clientWidth);
+    navScroller.scrollLeft = Math.max(0, Math.min(targetLeft, maxLeft));
+  });
+}
+
 if ("IntersectionObserver" in window && navLinks.length) {
   const sectionMap = new Map();
   navLinks.forEach((a) => {
     const sec = document.querySelector(a.getAttribute("href"));
     if (sec) sectionMap.set(sec, a);
   });
+  let lastActive = null;
   const navObserver = new IntersectionObserver(
     (entries) => {
+      let activeLink = null;
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          navLinks.forEach((l) => l.classList.remove("current"));
-          const activeLink = sectionMap.get(entry.target);
-          activeLink?.classList.add("current");
-          // Geser nav horizontal hanya di layar mobile agar tidak bikin scroll vertikal kaku
-          if (window.innerWidth <= 860 && activeLink) {
-            activeLink.scrollIntoView({ behavior: "auto", block: "nearest", inline: "center" });
-          }
+          activeLink = sectionMap.get(entry.target) || activeLink;
         }
       });
+      if (!activeLink || activeLink === lastActive) return;
+      lastActive = activeLink;
+      navLinks.forEach((l) => l.classList.toggle("current", l === activeLink));
+      centerNavLink(activeLink);
     },
     { rootMargin: "-40% 0px -50% 0px" }
   );
   sectionMap.forEach((_, sec) => navObserver.observe(sec));
 }
 
-// ===== Tab Tata Tertib (transisi lewat CSS animation pada .active) =====
+
 const tabButtons = document.querySelectorAll(".tab-btn");
 const tabPanels = document.querySelectorAll(".tab-panel");
 
@@ -88,7 +102,7 @@ tabButtons.forEach((btn) => {
 });
 tabPanels.forEach((p) => p.setAttribute("role", "tabpanel"));
 
-// ===== Muat info dinamis dari /api/info (fallback ke info bawaan di HTML) =====
+
 async function loadInfo() {
   const infoList = document.getElementById("info-list");
   if (!infoList) return;
@@ -112,7 +126,7 @@ async function loadInfo() {
       .join("");
     observeReveal(infoList);
   } catch (_) {
-    // Biarkan konten default tetap tampil
+    
   }
 }
 
@@ -124,7 +138,7 @@ function escapeHtml(str) {
     .replaceAll('"', "&quot;");
 }
 
-// ===== Submit Form Pendaftaran =====
+
 const form = document.getElementById("form-pendaftaran");
 const btnSubmit = document.getElementById("btn-submit");
 const statusBox = document.getElementById("form-status");
